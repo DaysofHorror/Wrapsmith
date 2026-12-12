@@ -1,0 +1,247 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="18dp"
+        android:paddingTop="22dp"
+        android:paddingEnd="18dp"
+        android:paddingBottom="32dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Wrapsmith"
+            android:textColor="@color/text"
+            android:textSize="30sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Turn your HTML apps into installable APKs"
+            android:textColor="@color/muted"
+            android:textSize="14sp" />
+
+        <!-- SOURCE -->
+        <LinearLayout style="@style/Card">
+
+            <TextView style="@style/CardTitle" android:text="1 · SOURCE" />
+
+            <Button
+                android:id="@+id/btnPick"
+                style="@style/GhostButton"
+                android:layout_width="match_parent"
+                android:layout_weight="0"
+                android:text="Choose an .html or .zip file" />
+
+            <TextView
+                android:id="@+id/txtSource"
+                style="@style/Hint"
+                android:text="Or share a file to Wrapsmith from your file manager or browser." />
+        </LinearLayout>
+
+        <!-- APP -->
+        <LinearLayout style="@style/Card">
+
+            <TextView style="@style/CardTitle" android:text="2 · APP" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:id="@+id/imgIcon"
+                    android:layout_width="72dp"
+                    android:layout_height="72dp"
+                    android:background="@drawable/icon_frame"
+                    android:contentDescription="App icon"
+                    android:scaleType="centerCrop" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="14dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <EditText
+                        android:id="@+id/editName"
+                        style="@style/Field"
+                        android:hint="App name"
+                        android:inputType="textCapWords" />
+
+                    <EditText
+                        android:id="@+id/editPackage"
+                        style="@style/Field"
+                        android:layout_marginTop="8dp"
+                        android:fontFamily="monospace"
+                        android:hint="Package ID"
+                        android:inputType="textNoSuggestions|textVisiblePassword"
+                        android:textSize="12sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <TextView
+                style="@style/Hint"
+                android:text="Same package ID = updates the app already on your phone. A new ID installs a separate copy." />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnIcon"
+                    style="@style/GhostButton"
+                    android:text="Choose icon" />
+
+                <Button
+                    android:id="@+id/btnIconReset"
+                    style="@style/GhostButton"
+                    android:layout_marginStart="10dp"
+                    android:text="Letter icon" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- OPTIONS -->
+        <LinearLayout style="@style/Card">
+
+            <TextView style="@style/CardTitle" android:text="3 · OPTIONS" />
+
+            <Switch
+                android:id="@+id/swFullscreen"
+                style="@style/Toggle"
+                android:text="Fullscreen (hide status bar)" />
+
+            <Switch
+                android:id="@+id/swAwake"
+                style="@style/Toggle"
+                android:text="Keep screen on" />
+
+            <TextView
+                style="@style/Hint"
+                android:layout_marginTop="8dp"
+                android:text="Orientation" />
+
+            <RadioGroup
+                android:id="@+id/grpOrientation"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <RadioButton
+                    android:id="@+id/radAuto"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:checked="true"
+                    android:text="Auto"
+                    android:textColor="@color/text" />
+
+                <RadioButton
+                    android:id="@+id/radPortrait"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Portrait"
+                    android:textColor="@color/text" />
+
+                <RadioButton
+                    android:id="@+id/radLandscape"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Landscape"
+                    android:textColor="@color/text" />
+            </RadioGroup>
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnBuild"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginTop="18dp"
+            android:background="@drawable/primary_button"
+            android:stateListAnimator="@null"
+            android:text="Build &amp; Install"
+            android:textAllCaps="false"
+            android:textColor="@color/on_accent"
+            android:textSize="17sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/txtLog"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:fontFamily="monospace"
+            android:lineSpacingExtra="3dp"
+            android:textColor="@color/muted"
+            android:textIsSelectable="true"
+            android:textSize="12sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnOpen"
+                style="@style/GhostButton"
+                android:enabled="false"
+                android:text="Open app" />
+
+            <Button
+                android:id="@+id/btnSave"
+                style="@style/GhostButton"
+                android:layout_marginStart="10dp"
+                android:enabled="false"
+                android:text="Save APK…" />
+        </LinearLayout>
+
+        <!-- KEY -->
+        <LinearLayout style="@style/Card">
+
+            <TextView style="@style/CardTitle" android:text="SIGNING KEY" />
+
+            <TextView
+                android:id="@+id/txtKey"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="@color/text"
+                android:textSize="14sp" />
+
+            <TextView
+                style="@style/Hint"
+                android:text="Every app is signed with this key. Back it up somewhere safe: if Wrapsmith is uninstalled and the key is lost, your apps can't be updated, only reinstalled (losing their saved data)." />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnBackup"
+                    style="@style/GhostButton"
+                    android:text="Back up key" />
+
+                <Button
+                    android:id="@+id/btnRestore"
+                    style="@style/GhostButton"
+                    android:layout_marginStart="10dp"
+                    android:text="Restore key" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

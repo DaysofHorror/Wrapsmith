@@ -1,0 +1,7 @@
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+# generated in CI by .github/prepare.py
+shell/src/main/res/drawable-nodpi/*.png
